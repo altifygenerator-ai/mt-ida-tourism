@@ -103,14 +103,14 @@ export const expandedSeoGuides = {
     title: "Twin Creek Crystal Mine Near Mount Ida",
     metaTitle: "Twin Creek Crystal Mine Visitor Guide",
     metaDescription:
-      "Plan a Twin Creek Crystal Mine trip near Mount Ida with practical notes on physical digging, road and weather conditions, supplies, food, and lodging.",
+      "Call Twin Creek Crystal Mine near Mount Ida for dig times, prices and road conditions. Compare public quartz digging with a reserved pocket dig.",
     mainPhrase: "Twin Creek Crystal Mine",
     eyebrow: "Hands-on quartz digging",
     heroImage: "/images/twin-creek-crystal.jpg",
     heroAlt: "Quartz crystal digging ground in the Mount Ida area",
     intro: [
-      "Twin Creek Crystal Mine is commonly considered by visitors who want a more hands-on quartz digging day near Mount Ida. It is better approached as an outdoor collecting trip than as a polished indoor attraction.",
-      "Current access, check-in, fees, facilities, and operating details should be confirmed before going. Public information can change, and recent weather may affect the road and digging ground.",
+      "At Twin Creek near Mount Ida, you can sift through loose material for quartz or reserve a private pocket dig. Call the mine before driving out to confirm which digs are available and what they cost.",
+      "The last stretch follows an unpaved forest road. After rain, ask about road conditions and where to check in before you leave town.",
     ],
     quickFacts: [
       { label: "Best fit", value: "Visitors ready for a more physical, dirt-forward collecting day" },
@@ -118,7 +118,7 @@ export const expandedSeoGuides = {
       { label: "Verify", value: "Current contact instructions, road access, facilities, and operating status" },
     ],
     heroActions: [
-      { href: "https://www.crystalsofarkansas.com/twin-creek-crystal-mine", label: "Check Current Mine Info" },
+      { href: "tel:+18708674945", label: "Call Twin Creek · (870) 867-4945" },
       { href: "/best-crystal-mines-mount-ida", label: "Compare the Mines" },
     ],
     sidebarTitle: "Know your group's limits",
@@ -185,7 +185,7 @@ export const expandedSeoGuides = {
       title: "Check access before building the day around it.",
       text: "Confirm current operation, contact instructions, directions, and road conditions before leaving town.",
       links: [
-        { href: "https://www.crystalsofarkansas.com/twin-creek-crystal-mine", label: "Current Twin Creek Info" },
+        { href: "tel:+18708674945", label: "Call Twin Creek" },
         { href: "/best-crystal-mines-mount-ida", label: "Compare Other Options" },
       ],
     },

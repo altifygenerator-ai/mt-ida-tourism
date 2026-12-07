@@ -20,6 +20,10 @@ function GuideLink({
   children: ReactNode;
   className?: string;
 }) {
+  if (href.startsWith("tel:")) {
+    return <a href={href} className={className}>{children}</a>;
+  }
+
   if (isExternalHref(href)) {
     return (
       <a

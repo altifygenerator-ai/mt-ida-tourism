@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
+import { getApprovedEvents } from "@/lib/supabase/events";
 import { seoGuideList } from "@/data/seoGuides";
+
+export const revalidate = 300;
 
 const siteUrl = "https://www.mountidaarkansas.org";
 const contentUpdated = new Date("2026-09-20T00:00:00-05:00");
@@ -130,7 +133,7 @@ const additionalRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${siteUrl}/twin-creek-crystal-mine`,
-    lastModified: contentUpdated,
+    lastModified: new Date("2026-12-07T00:00:00-06:00"),
     changeFrequency: "monthly",
     priority: 0.88,
   },
@@ -178,7 +181,7 @@ const additionalRoutes: MetadataRoute.Sitemap = [
   },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const additionalUrls = new Set(
     additionalRoutes.map((route) => route.url),
   );
@@ -192,5 +195,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
     .filter((route) => !additionalUrls.has(route.url));
 
-  return [...coreRoutes, ...additionalRoutes, ...guideRoutes];
+  const today = new Date().toISOString().slice(0, 10);
+  const events = await getApprovedEvents({ fromDate: today });
+  const eventRoutes = events.map((event) => ({
+    url: `${siteUrl}/events/${encodeURIComponent(event.slug)}`,
+  }));
+
+  return [...coreRoutes, ...additionalRoutes, ...guideRoutes, ...eventRoutes];
 }
