@@ -22,7 +22,7 @@ export default function RiverViewCabinsHomeAd() {
   return (
     <section className="py-8 md:py-10">
       <div className="container">
-        <div className="overflow-hidden rounded-3xl border border-black/10 bg-white/90 shadow-sm">
+        <div data-nstp-sponsor="river_view_home_ad" className="overflow-hidden rounded-3xl border border-black/10 bg-white/90 shadow-sm">
           <div className="grid md:grid-cols-[280px_1fr]">
             <a
               href={website}
