@@ -19,7 +19,7 @@ export default function BusinessCard({ business }: { business: Business }) {
     });
 
   return (
-    <article className={`card business-directory-card ${isFeatured ? "featured-business-card" : ""}`}>
+    <article data-nstp-business-name={business.name} className={`card business-directory-card ${isFeatured ? "featured-business-card" : ""}`}>
       <div className="image-card">
         <img src={business.image} alt={business.name} />
       </div>
