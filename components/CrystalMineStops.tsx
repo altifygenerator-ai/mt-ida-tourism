@@ -47,6 +47,9 @@ function MineLinks({ mine }: { mine: { name?: string; website?: string } }) {
   );
 }
 
+// Exact active same-site identities; other cards remain unmeasured.
+const measuredNames = new Set(["Avant Mining / Fisher Mountain", "Crystal Vista Recreation Area", "Sweet Surrender Crystal Mine", "Twin Creek Crystal Mine", "Wegner Quartz Crystal Mines"]);
+
 export default function CrystalMineStops() {
   const mainMines = crystalMiningGuide.mines;
   const otherStops = crystalMiningGuide.lesserKnownStops;
@@ -86,6 +89,7 @@ export default function CrystalMineStops() {
               </div>
 
               <div className="p-7 md:p-10">
+                <div data-nstp-business-name={measuredNames.has(mine.name) ? mine.name : undefined}>
                 <div className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[color:var(--color-accent)]">
                   {mine.label}
                 </div>
@@ -106,6 +110,7 @@ export default function CrystalMineStops() {
                 </p>
 
                 <MineLinks mine={{ name: mine.name, website: mine.website }} />
+                </div>
 
                 <div className="mt-7 mb-7">
                   <h4 className="mb-3 text-xl">Good for</h4>
@@ -173,6 +178,7 @@ export default function CrystalMineStops() {
               />
 
               <div className="p-6">
+                <div data-nstp-business-name={measuredNames.has(stop.name) ? stop.name : undefined}>
                 <div className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[color:var(--color-accent)]">
                   {stop.label}
                 </div>
@@ -193,6 +199,7 @@ export default function CrystalMineStops() {
                 </p>
 
                 <MineLinks mine={{ name: stop.name, website: stop.website }} />
+                </div>
 
                 <div className="mt-6 mb-5">
                   <h4 className="mb-3 text-lg">Good for</h4>

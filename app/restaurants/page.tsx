@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Exact active same-site identities; other cards remain unmeasured.
+const measuredNames = new Set(["Brady Mountain Grill on Wheels", "El Diamante Mexican Restaurant", "Mount Ida Cafe", "Sno-A-Lattes LLC"]);
+
 const featuredRestaurants = restaurants.filter((place) => place.featured);
 const standardRestaurants = restaurants.filter((place) => !place.featured);
 
@@ -160,7 +163,7 @@ export default function RestaurantsPage() {
 
         <div className="space-y-8">
           {mainRestaurant ? (
-            <div className="overflow-hidden rounded-3xl border bg-[color:var(--bg-card)] shadow-lg featured-listing-card">
+            <div data-nstp-business-name={measuredNames.has(mainRestaurant.name) ? mainRestaurant.name : undefined} className="overflow-hidden rounded-3xl border bg-[color:var(--bg-card)] shadow-lg featured-listing-card">
               <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
                 <div
                   className="min-h-[420px] bg-cover bg-center"
@@ -200,7 +203,7 @@ export default function RestaurantsPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {sideRestaurants.map((place) => (
               <div
-                key={place.name}
+                key={place.name} data-nstp-business-name={measuredNames.has(place.name) ? place.name : undefined}
                 className="overflow-hidden rounded-2xl border bg-[color:var(--bg-card)] featured-listing-card"
               >
                 <div
@@ -259,7 +262,7 @@ export default function RestaurantsPage() {
 
         <div className="space-y-6">
           {standardRestaurants.map((place, index) => (
-            <div key={place.name} className="p-6 rounded-xl bg-[color:var(--bg-card)] border">
+            <div key={place.name} data-nstp-business-name={measuredNames.has(place.name) ? place.name : undefined} className="p-6 rounded-xl bg-[color:var(--bg-card)] border">
               <h2 className="text-2xl font-semibold">
                 {index + 1}. {place.name}
               </h2>
