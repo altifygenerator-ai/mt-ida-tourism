@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Exact active same-site identities; other cards remain unmeasured.
+const measuredNames = new Set(["Mountain Harbor Resort & Spa", "Safe Harbor Brady Mountain", "Shangri-La Resort"]);
+
 const featuredCabins = cabins.filter((stay) => stay.featured);
 const standardCabins = cabins.filter((stay) => !stay.featured);
 
@@ -172,7 +175,7 @@ export default function CabinsPage() {
 
         <div className="space-y-8">
           {mainStay ? (
-            <div className="overflow-hidden rounded-3xl border bg-[color:var(--bg-card)] shadow-lg featured-listing-card">
+            <div data-nstp-business-name={measuredNames.has(mainStay.name) ? mainStay.name : undefined} className="overflow-hidden rounded-3xl border bg-[color:var(--bg-card)] shadow-lg featured-listing-card">
               <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
                 <div
                   className="min-h-[420px] bg-cover bg-center"
@@ -210,7 +213,7 @@ export default function CabinsPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {sideStays.map((stay) => (
               <div
-                key={stay.name}
+                key={stay.name} data-nstp-business-name={measuredNames.has(stay.name) ? stay.name : undefined}
                 className="overflow-hidden rounded-2xl border bg-[color:var(--bg-card)] featured-listing-card"
               >
                 <div
@@ -271,7 +274,7 @@ export default function CabinsPage() {
 
         <div className="space-y-6">
           {standardCabins.map((stay, index) => (
-            <div key={stay.name} className="p-6 rounded-xl bg-[color:var(--bg-card)] border">
+            <div key={stay.name} data-nstp-business-name={measuredNames.has(stay.name) ? stay.name : undefined} className="p-6 rounded-xl bg-[color:var(--bg-card)] border">
               <h2 className="text-2xl font-semibold">
                 {index + 1}. {stay.name}
               </h2>

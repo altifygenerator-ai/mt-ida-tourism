@@ -24,6 +24,9 @@ export const metadata = {
   },
 };
 
+// Exact active same-site identities; other cards remain unmeasured.
+const measuredNames = new Set(["Avant Mining / Fisher Mountain", "Crystal Vista Recreation Area", "Sweet Surrender Crystal Mine", "Twin Creek Crystal Mine", "Wegner Quartz Crystal Mines"]);
+
 const allStops = [
   ...crystalMiningGuide.mines,
   ...crystalMiningGuide.lesserKnownStops,
@@ -226,6 +229,7 @@ export default function CrystalMinesPage() {
               <article
                 id={mine.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
                 key={mine.name}
+                data-nstp-business-name={measuredNames.has(mine.name) ? mine.name : undefined}
                 className="overflow-hidden rounded-[1.6rem] border border-black/10 bg-white/55 shadow-sm"
               >
                 <div className="relative h-64">
