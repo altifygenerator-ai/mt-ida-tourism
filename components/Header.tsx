@@ -28,6 +28,7 @@ const businessLinks = [
   { href: "/cabins-near-crystal-mines-mount-ida", label: "Cabins Near Crystal Mines" },
   { href: "/shopping", label: "Shopping & Local Finds" },
   { href: "/services", label: "Local Services" },
+  { href: "https://natural-state-illustrated.printify.me/", label: "Shop Arkansas" },
 ];
 
 const sisterSites = [
@@ -58,7 +59,7 @@ function GuideMenu({
       </summary>
       <div className={`absolute top-full z-[110] max-h-[70vh] min-w-[260px] overflow-y-auto rounded-xl border border-black/10 bg-[#fffaf0] py-2 shadow-lg ${alignRight ? "right-0" : "left-0"}`}>
         {links.map((link) =>
-          external ? (
+          external || link.href.startsWith("https://") ? (
             <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
               className="block px-4 py-2.5 text-sm text-[color:var(--color-text)] transition hover:bg-black/5 focus-visible:bg-black/5">
               {link.label}
