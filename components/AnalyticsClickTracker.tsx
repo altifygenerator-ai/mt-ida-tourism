@@ -10,6 +10,23 @@ export default function AnalyticsClickTracker() {
 
       if (!(target instanceof Element)) return;
 
+      // Shop clicks stay separate from advertiser events and carry no visitor data.
+      const shopLink = target.closest<HTMLAnchorElement>("a[data-shop-placement]");
+      if (shopLink) {
+        const placement = shopLink.dataset.shopPlacement;
+        if (
+          shopLink.getAttribute("href") === "https://natural-state-illustrated.printify.me/" &&
+          (placement === "desktop_nav" || placement === "mobile_nav" || placement === "footer")
+        ) {
+          try {
+            track("shop_arkansas_click", { site: "mount-ida", placement });
+          } catch {
+            // Analytics must never interrupt the normal store navigation.
+          }
+        }
+        return;
+      }
+
       const trackedElement = target.closest<HTMLElement>("[data-track-event]");
 
       if (!trackedElement) return;
