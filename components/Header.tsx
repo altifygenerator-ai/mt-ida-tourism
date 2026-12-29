@@ -61,6 +61,7 @@ function GuideMenu({
         {links.map((link) =>
           external || link.href.startsWith("https://") ? (
             <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+              data-shop-placement={link.href === "https://natural-state-illustrated.printify.me/" ? "desktop_nav" : undefined}
               className="block px-4 py-2.5 text-sm text-[color:var(--color-text)] transition hover:bg-black/5 focus-visible:bg-black/5">
               {link.label}
             </a>
@@ -132,6 +133,7 @@ export default function Header() {
                   {group.links.map((link) =>
                     link.href.startsWith("https://") ? (
                       <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+                        data-shop-placement={link.href === "https://natural-state-illustrated.printify.me/" ? "mobile_nav" : undefined}
                         onClick={() => setMobileOpen(false)}
                         className="rounded-md px-3 py-2.5 text-sm hover:bg-white/80">{link.label}</a>
                     ) : (
